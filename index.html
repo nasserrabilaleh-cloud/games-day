@@ -3,54 +3,58 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0B0D12" />
+    <meta name="theme-color" content="#120E21" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23120E21'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='%23FFE135' stroke='%23080514' stroke-width='4'/%3E%3Cpath d='M16 44h32v5H16v-5zm0-4l4-20 9 9 3-13 3 13 9-9 4 20H16z' fill='%23080514'/%3E%3C/svg%3E" />
     <title>One-Phone Party Pack</title>
-    <meta name="description" content="Offline-capable pass-and-play party game collection for up to 12 players sharing a single phone: Secret Word Imposter, Ticking Bomb, and Blind Timer." />
+    <meta name="description" content="Offline-capable pass-and-play party game collection for up to 12 players sharing a single phone with 6 quirky games and an all-game leaderboard." />
     <meta property="og:title" content="One-Phone Party Pack" />
-    <meta property="og:description" content="Offline-capable pass-and-play party game collection for up to 12 players sharing a single phone: Secret Word Imposter, Ticking Bomb, and Blind Timer." />
+    <meta property="og:description" content="Offline-capable pass-and-play party game collection for up to 12 players sharing a single phone with 6 quirky games and an all-game leaderboard." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <style>
       :root {
-        --bg: #0b0d12;
-        --surface: #141822;
-        --surface-2: #1c2230;
-        --surface-3: #242c3e;
-        --border: rgba(255, 255, 255, 0.1);
-        --border-strong: rgba(255, 255, 255, 0.2);
+        --bg: #120e21;
+        --surface: #1e1836;
+        --surface-2: #292148;
+        --surface-3: #362c5d;
+        --ink: #080514;
+        --border: rgba(255, 255, 255, 0.16);
+        --border-strong: rgba(255, 255, 255, 0.28);
 
-        --text: #f8fafc;
-        --text-muted: #94a3b8;
-        --text-dim: #64748b;
+        --text: #fffcf5;
+        --text-muted: #c4b8e6;
+        --text-dim: #8a7cb5;
 
-        --emerald: #10b981;
-        --emerald-bg: rgba(16, 185, 129, 0.14);
-        --rose: #f43f5e;
-        --rose-bg: rgba(244, 63, 94, 0.16);
-        --amber: #f59e0b;
-        --amber-bg: rgba(245, 158, 11, 0.16);
-        --orange: #ff5722;
-        --orange-bg: rgba(255, 87, 34, 0.16);
-        --sky: #38bdf8;
-        --sky-bg: rgba(56, 189, 248, 0.15);
-        --gold: #facc15;
-        --gold-bg: rgba(250, 204, 21, 0.15);
-        --violet: #a855f7;
-        --violet-bg: rgba(168, 85, 247, 0.16);
-        --lime: #a3e635;
-        --lime-bg: rgba(163, 230, 53, 0.15);
-        --magenta: #ec4899;
-        --magenta-bg: rgba(236, 72, 153, 0.16);
+        --emerald: #22e59f;
+        --emerald-bg: rgba(34, 229, 159, 0.16);
+        --rose: #ff3e78;
+        --rose-bg: rgba(255, 62, 120, 0.18);
+        --amber: #ffb800;
+        --amber-bg: rgba(255, 184, 0, 0.18);
+        --orange: #ff6b2b;
+        --orange-bg: rgba(255, 107, 43, 0.18);
+        --sky: #34d1ff;
+        --sky-bg: rgba(52, 209, 255, 0.17);
+        --gold: #ffe135;
+        --gold-bg: rgba(255, 225, 53, 0.18);
+        --violet: #c06bff;
+        --violet-bg: rgba(192, 107, 255, 0.18);
+        --lime: #b8ff29;
+        --lime-bg: rgba(184, 255, 41, 0.16);
+        --magenta: #ff4fd8;
+        --magenta-bg: rgba(255, 79, 216, 0.18);
 
-        --font-display: ui-sans-serif, system-ui, -apple-system, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-        --font-body: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        --font-display: ui-rounded, "SF Pro Rounded", "Avenir Next Rounded", "Hiragino Maru Gothic ProN", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+        --font-body: ui-rounded, "SF Pro Rounded", "Avenir Next", "Segoe UI", system-ui, sans-serif;
         --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-        --radius-sm: 10px;
-        --radius-md: 16px;
-        --radius-lg: 22px;
-        --radius-xl: 28px;
-        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --radius-sm: 12px;
+        --radius-md: 18px;
+        --radius-lg: 24px;
+        --radius-xl: 30px;
+        --ease: cubic-bezier(0.22, 1.32, 0.36, 1);
+        --pop-shadow: 0 5px 0 var(--ink);
+        --pop-shadow-sm: 0 3px 0 var(--ink);
       }
 
       *,
@@ -66,6 +70,11 @@
         padding: 0;
         min-height: 100%;
         background-color: var(--bg);
+        background-image:
+          radial-gradient(rgba(255, 225, 53, 0.08) 1.5px, transparent 1.5px),
+          radial-gradient(rgba(255, 79, 216, 0.07) 1.5px, transparent 1.5px);
+        background-size: 28px 28px;
+        background-position: 0 0, 14px 14px;
         color: var(--text);
         font-family: var(--font-body);
         font-size: 16px;
@@ -2362,6 +2371,545 @@
         text-wrap: balance;
       }
 
+      /* Funky Pop-Arcade Tactile Overrides & Leaderboard System */
+      .top-bar {
+        background: rgba(18, 14, 33, 0.9);
+        border-bottom: 2px solid var(--ink);
+        box-shadow: 0 3px 0 rgba(8, 5, 20, 0.75);
+      }
+
+      .top-bar-title {
+        font-size: 1.05rem;
+        font-weight: 900;
+        letter-spacing: -0.025em;
+      }
+
+      .top-btn {
+        border: 2px solid var(--ink);
+        box-shadow: 0 3px 0 var(--ink);
+      }
+
+      .top-btn:active {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 var(--ink);
+      }
+
+      .top-btn-trophy {
+        background: var(--gold);
+        color: #1b1300;
+      }
+
+      .top-btn-trophy:hover {
+        background: #ffea61;
+        border-color: var(--ink);
+      }
+
+      .hub-title {
+        letter-spacing: -0.04em;
+        text-shadow: 0 4px 0 var(--ink);
+      }
+
+      .hub-title-highlight {
+        color: var(--gold);
+      }
+
+      .hub-squiggles {
+        width: 112px;
+        height: 12px;
+        color: var(--magenta);
+        margin-top: 2px;
+      }
+
+      .game-card {
+        border: 2.5px solid var(--ink);
+        box-shadow: 4px 5px 0 var(--ink);
+        overflow: hidden;
+      }
+
+      .game-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+      }
+
+      .card-imposter::after { background: var(--emerald); }
+      .card-bomb::after { background: var(--orange); }
+      .card-blind::after { background: var(--sky); }
+      .card-panic::after { background: var(--violet); }
+      .card-shout::after { background: var(--lime); }
+      .card-hotseat::after { background: var(--magenta); }
+
+      .game-card:hover {
+        transform: translate(-1px, -3px);
+        box-shadow: 6px 8px 0 var(--ink);
+        border-color: var(--ink);
+      }
+
+      .game-card:active {
+        transform: translate(2px, 3px);
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+
+      .game-card-icon {
+        border: 2px solid var(--ink);
+        box-shadow: 2px 3px 0 var(--ink);
+        transition: transform 0.2s var(--ease);
+      }
+
+      .hub-games-grid .game-card:nth-child(odd) .game-card-icon {
+        transform: rotate(-4deg);
+      }
+
+      .hub-games-grid .game-card:nth-child(even) .game-card-icon {
+        transform: rotate(4deg);
+      }
+
+      .game-card:hover .game-card-icon {
+        transform: rotate(0deg) scale(1.08);
+      }
+
+      .btn {
+        border: 2.5px solid var(--ink);
+        box-shadow: 0 5px 0 var(--ink);
+        transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s var(--ease);
+      }
+
+      .btn:active:not(:disabled) {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 var(--ink);
+      }
+
+      .btn-ghost {
+        border: 2px dashed rgba(255, 255, 255, 0.22);
+        box-shadow: none;
+      }
+
+      .btn-ghost:active:not(:disabled) {
+        transform: scale(0.97);
+        box-shadow: none;
+      }
+
+      .btn-gold {
+        background: var(--gold);
+        color: #1f1600;
+      }
+
+      .btn-gold:hover:not(:disabled) {
+        background: #ffea61;
+      }
+
+      .pack-bar,
+      .roster-section,
+      .scoreboard-box,
+      .speaker-box,
+      .timer-card,
+      .bomb-prompt-box,
+      .panic-prompt-card,
+      .shout-card,
+      .trap-question-card,
+      .outcome-card,
+      .locked-card,
+      .reveal-summary,
+      .target-banner,
+      .modal-card,
+      .sheet-panel {
+        border: 2.5px solid var(--ink);
+        box-shadow: 4px 5px 0 var(--ink);
+      }
+
+      .pack-opt.active {
+        background: var(--gold);
+        color: #1b1300;
+        box-shadow: 0 2px 0 var(--ink);
+      }
+
+      .shout-letter-badge {
+        border: 3px solid var(--ink);
+        box-shadow: 4px 5px 0 var(--ink);
+        transform: rotate(-3deg);
+      }
+
+      .caught-buzzer-btn {
+        border: 3px solid var(--ink);
+        box-shadow: 0 7px 0 var(--ink);
+      }
+
+      .caught-buzzer-btn:active {
+        transform: translateY(4px);
+        box-shadow: 0 3px 0 var(--ink);
+      }
+
+      .avatar {
+        border: 2px solid var(--ink);
+        box-shadow: 0 2px 0 var(--ink);
+      }
+
+      /* Ambient theme glow for Leaderboard */
+      body[data-theme="leaderboard"] .ambient-bg {
+        background:
+          radial-gradient(circle at 20% -5%, rgba(255, 225, 53, 0.2), transparent 52%),
+          radial-gradient(circle at 82% 8%, rgba(255, 79, 216, 0.16), transparent 50%);
+      }
+
+      /* Hub Leaderboard Spotlight Card */
+      .lb-spotlight {
+        width: 100%;
+        margin-bottom: 18px;
+        padding: 16px 18px;
+        border-radius: var(--radius-lg);
+        background: linear-gradient(135deg, #271e4b 0%, #1d1638 100%);
+        border: 2.5px solid var(--ink);
+        box-shadow: 4px 5px 0 var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        text-align: left;
+        transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease);
+      }
+
+      .lb-spotlight:hover {
+        transform: translate(-1px, -2px);
+        box-shadow: 6px 7px 0 var(--ink);
+      }
+
+      .lb-spotlight:active {
+        transform: translate(2px, 3px);
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+
+      .lb-spot-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+      }
+
+      .lb-spot-trophy {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: var(--gold);
+        color: #1f1600;
+        border: 2px solid var(--ink);
+        box-shadow: 2px 3px 0 var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transform: rotate(-5deg);
+      }
+
+      .lb-spot-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+
+      .lb-spot-kicker {
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: var(--gold);
+      }
+
+      .lb-spot-title {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 900;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .lb-spot-meta {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+
+      .lb-spot-cta {
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+        font-weight: 900;
+        color: var(--gold);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* Full Leaderboard Screen */
+      .lb-page-header {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 18px;
+      }
+
+      .lb-podium {
+        display: grid;
+        grid-template-columns: 1fr 1.14fr 1fr;
+        align-items: end;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .podium-slot {
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        border: 2.5px solid var(--ink);
+        box-shadow: 4px 5px 0 var(--ink);
+        padding: 14px 10px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .podium-slot.rank-1 {
+        background: linear-gradient(180deg, rgba(255, 225, 53, 0.22) 0%, var(--surface) 72%);
+        padding-top: 20px;
+        padding-bottom: 20px;
+        transform: translateY(-6px);
+      }
+
+      .podium-slot.rank-2 {
+        background: linear-gradient(180deg, rgba(52, 209, 255, 0.14) 0%, var(--surface) 75%);
+      }
+
+      .podium-slot.rank-3 {
+        background: linear-gradient(180deg, rgba(255, 107, 43, 0.14) 0%, var(--surface) 75%);
+      }
+
+      .podium-crown {
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: -2px;
+      }
+
+      .podium-rank-num {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.8125rem;
+        font-weight: 900;
+        color: var(--text-muted);
+      }
+
+      .podium-slot.rank-1 .podium-rank-num {
+        color: var(--gold);
+      }
+
+      .podium-name {
+        font-family: var(--font-display);
+        font-size: 0.95rem;
+        font-weight: 900;
+        width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .podium-score {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 1.05rem;
+        font-weight: 900;
+        color: var(--gold);
+      }
+
+      .podium-sub {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+
+      /* Scrollable Per-Game Filter Tabs */
+      .lb-tabs-scroll {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 4px 2px 10px;
+        margin-bottom: 12px;
+        scrollbar-width: none;
+      }
+
+      .lb-tabs-scroll::-webkit-scrollbar {
+        display: none;
+      }
+
+      .lb-tab {
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+        box-shadow: 0 3px 0 var(--ink);
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+        font-weight: 800;
+        color: var(--text-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: transform 0.14s var(--ease), background-color 0.14s var(--ease), color 0.14s var(--ease);
+      }
+
+      .lb-tab:active {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 var(--ink);
+      }
+
+      .lb-tab.active {
+        background: var(--gold);
+        color: #1c1400;
+      }
+      .lb-tab.active[data-lb-tab="imposter"] { background: var(--emerald); color: #042217; }
+      .lb-tab.active[data-lb-tab="bomb"] { background: var(--orange); color: #ffffff; }
+      .lb-tab.active[data-lb-tab="blind"] { background: var(--sky); color: #042130; }
+      .lb-tab.active[data-lb-tab="panic"] { background: var(--violet); color: #ffffff; }
+      .lb-tab.active[data-lb-tab="shout"] { background: var(--lime); color: #0d1c02; }
+      .lb-tab.active[data-lb-tab="hotseat"] { background: var(--magenta); color: #ffffff; }
+
+      .lb-game-summary-strip {
+        margin-bottom: 14px;
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        background: var(--surface-2);
+        border: 2px solid var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      .lb-game-summary-strip strong {
+        color: var(--text);
+      }
+
+      .lb-full-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .lb-full-row {
+        padding: 12px 14px;
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        border: 2px solid var(--ink);
+        box-shadow: 3px 4px 0 var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .lb-full-row.is-top {
+        background: linear-gradient(90deg, rgba(255, 225, 53, 0.14), var(--surface) 60%);
+      }
+
+      .lb-stat-line {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .lb-feed-section {
+        margin-top: 8px;
+        margin-bottom: 22px;
+      }
+
+      .lb-feed-title {
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 900;
+        margin-bottom: 10px;
+      }
+
+      .lb-feed-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .lb-feed-item {
+        padding: 12px 14px;
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        border: 2px solid var(--ink);
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .lb-feed-meta {
+        font-size: 0.78rem;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .lb-feed-body {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .lb-empty-box {
+        padding: 32px 20px;
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        border: 2.5px dashed rgba(255, 255, 255, 0.2);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+
+      /* Imposter Verdict Bar on Reveal Screen */
+      .verdict-box {
+        width: 100%;
+        padding: 16px;
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        border: 2.5px solid var(--ink);
+        box-shadow: 4px 5px 0 var(--ink);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .verdict-title {
+        font-family: var(--font-display);
+        font-size: 0.95rem;
+        font-weight: 900;
+        color: var(--gold);
+      }
+
+      .verdict-logged {
+        font-size: 0.9375rem;
+        font-weight: 800;
+        color: var(--emerald);
+      }
+
       @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
@@ -2388,6 +2936,17 @@
               <path d="M15 18l-6-6 6-6" />
             </svg>
             <span>Hub</span>
+          </button>
+          <button id="btn-leaderboard" class="top-btn top-btn-trophy" type="button" aria-label="Open Party Leaderboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+              <path d="M4 22h16"/>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>
+            <span>Scores</span>
           </button>
         </div>
 
@@ -3708,7 +4267,8 @@
             timerRunning: false,
             timerId: null,
             revealArmUntil: 0,
-            revealArmTimeout: null
+            revealArmTimeout: null,
+            verdictLogged: false
           },
 
           // Game 2: Ticking Bomb
@@ -3797,8 +4357,379 @@
             survived: false,
             elapsedOnCaught: 0,
             rafId: null
-          }
+          },
+
+          // Party Leaderboard state
+          lbFilter: "overall"
         };
+
+        /* =====================================================================
+           6B. PERSISTENT PARTY LEADERBOARD ENGINE (Tracks All 6 Games)
+           ===================================================================== */
+        const LB_KEY = "oppp_leaderboard_v1";
+        const GAME_META = {
+          imposter: { label: "Imposter", full: "Secret Word Imposter", color: "var(--emerald)" },
+          bomb: { label: "Ticking Bomb", full: "Ticking Bomb", color: "var(--orange)" },
+          blind: { label: "Blind Timer", full: "Blind Timer", color: "var(--sky)" },
+          panic: { label: "5s Panic", full: "5-Second Panic", color: "var(--violet)" },
+          shout: { label: "First to Shout", full: "First to Shout", color: "var(--lime)" },
+          hotseat: { label: "Hot Seat", full: "The Yes/No Hot Seat", color: "var(--magenta)" }
+        };
+
+        function createEmptyLeaderboard() {
+          return {
+            players: {},
+            gameRounds: { imposter: 0, bomb: 0, blind: 0, panic: 0, shout: 0, hotseat: 0 },
+            history: []
+          };
+        }
+
+        function createEmptyPlayerStat() {
+          return {
+            totalPoints: 0,
+            gamesWon: 0,
+            roundsPlayed: 0,
+            byGame: {
+              imposter: { wins: 0, played: 0, points: 0 },
+              bomb: { survived: 0, blasts: 0, played: 0, points: 0 },
+              blind: { wins: 0, played: 0, bestDelta: null, points: 0 },
+              panic: { survived: 0, fails: 0, wins: 0, points: 0 },
+              shout: { shouted: 0, wins: 0, points: 0 },
+              hotseat: { survived: 0, caught: 0, points: 0 }
+            }
+          };
+        }
+
+        const Leaderboard = (() => {
+          let data = load();
+
+          function load() {
+            try {
+              const raw = localStorage.getItem(LB_KEY);
+              if (!raw) return createEmptyLeaderboard();
+              const parsed = JSON.parse(raw);
+              if (!parsed || typeof parsed !== "object") return createEmptyLeaderboard();
+              return {
+                players: parsed.players && typeof parsed.players === "object" ? parsed.players : {},
+                gameRounds: Object.assign(
+                  { imposter: 0, bomb: 0, blind: 0, panic: 0, shout: 0, hotseat: 0 },
+                  parsed.gameRounds || {}
+                ),
+                history: Array.isArray(parsed.history) ? parsed.history.slice(0, 30) : []
+              };
+            } catch (_) {
+              return createEmptyLeaderboard();
+            }
+          }
+
+          function save() {
+            try {
+              localStorage.setItem(LB_KEY, JSON.stringify(data));
+            } catch (_) {}
+          }
+
+          function ensurePlayer(name) {
+            const clean = String(name || "").trim();
+            if (!clean) return null;
+            if (!data.players[clean]) {
+              data.players[clean] = createEmptyPlayerStat();
+            }
+            const p = data.players[clean];
+            if (!p.byGame) p.byGame = createEmptyPlayerStat().byGame;
+            ["imposter", "bomb", "blind", "panic", "shout", "hotseat"].forEach((g) => {
+              if (!p.byGame[g]) p.byGame[g] = createEmptyPlayerStat().byGame[g];
+            });
+            return p;
+          }
+
+          function pushHistory(game, text) {
+            data.history.unshift({
+              id: Date.now() + Math.random(),
+              ts: Date.now(),
+              game,
+              text
+            });
+            if (data.history.length > 30) data.history.length = 30;
+          }
+
+          function recordImposterRound(players, impNames, winnerSide, secretWord) {
+            const impSet = new Set(impNames);
+            data.gameRounds.imposter += 1;
+            players.forEach((name) => {
+              const st = ensurePlayer(name);
+              if (!st) return;
+              st.roundsPlayed += 1;
+              st.byGame.imposter.played += 1;
+              const isImp = impSet.has(name);
+              if (winnerSide === "imposter" && isImp) {
+                st.totalPoints += 3;
+                st.gamesWon += 1;
+                st.byGame.imposter.wins += 1;
+                st.byGame.imposter.points += 3;
+              } else if (winnerSide === "civilians" && !isImp) {
+                st.totalPoints += 2;
+                st.gamesWon += 1;
+                st.byGame.imposter.wins += 1;
+                st.byGame.imposter.points += 2;
+              }
+            });
+            pushHistory(
+              "imposter",
+              winnerSide === "imposter"
+                ? `${impNames.join(" & ")} escaped as Imposter (+3 pts) — word: ${secretWord}`
+                : `Civilians caught ${impNames.join(" & ")} (+2 pts each) — word: ${secretWord}`
+            );
+            save();
+          }
+
+          function syncBombRound(players, nextLoser, prevLoser, promptText) {
+            // Undo previous selection from this exact boom round if user tapped another player
+            if (prevLoser) {
+              data.gameRounds.bomb = Math.max(0, data.gameRounds.bomb - 1);
+              players.forEach((name) => {
+                const st = ensurePlayer(name);
+                if (!st) return;
+                st.roundsPlayed = Math.max(0, st.roundsPlayed - 1);
+                st.byGame.bomb.played = Math.max(0, st.byGame.bomb.played - 1);
+                if (name === prevLoser) {
+                  st.byGame.bomb.blasts = Math.max(0, st.byGame.bomb.blasts - 1);
+                } else {
+                  st.byGame.bomb.survived = Math.max(0, st.byGame.bomb.survived - 1);
+                  st.byGame.bomb.points = Math.max(0, st.byGame.bomb.points - 1);
+                  st.totalPoints = Math.max(0, st.totalPoints - 1);
+                }
+              });
+              if (data.history.length > 0 && data.history[0].game === "bomb") {
+                data.history.shift();
+              }
+            }
+            if (nextLoser) {
+              data.gameRounds.bomb += 1;
+              players.forEach((name) => {
+                const st = ensurePlayer(name);
+                if (!st) return;
+                st.roundsPlayed += 1;
+                st.byGame.bomb.played += 1;
+                if (name === nextLoser) {
+                  st.byGame.bomb.blasts += 1;
+                } else {
+                  st.byGame.bomb.survived += 1;
+                  st.byGame.bomb.points += 1;
+                  st.totalPoints += 1;
+                }
+              });
+              pushHistory("bomb", `${nextLoser} got blown up on "${promptText}" (survivors +1 pt)`);
+            }
+            save();
+          }
+
+          function recordBlindRound(results, targetSeconds, isSeriesFinale, seriesTotals) {
+            if (!results || results.length === 0) return;
+            data.gameRounds.blind += 1;
+            const sorted = results.slice().sort((a, b) => a.absDelta - b.absDelta);
+            const roundWinner = sorted[0];
+            const runnerUp = sorted.length >= 4 ? sorted[1] : null;
+
+            sorted.forEach((entry) => {
+              const st = ensurePlayer(entry.name);
+              if (!st) return;
+              st.roundsPlayed += 1;
+              st.byGame.blind.played += 1;
+              if (st.byGame.blind.bestDelta === null || entry.absDelta < st.byGame.blind.bestDelta) {
+                st.byGame.blind.bestDelta = entry.absDelta;
+              }
+            });
+
+            if (roundWinner) {
+              const w = ensurePlayer(roundWinner.name);
+              if (w) {
+                w.totalPoints += 3;
+                w.gamesWon += 1;
+                w.byGame.blind.wins += 1;
+                w.byGame.blind.points += 3;
+              }
+            }
+            if (runnerUp) {
+              const r2 = ensurePlayer(runnerUp.name);
+              if (r2) {
+                r2.totalPoints += 1;
+                r2.byGame.blind.points += 1;
+              }
+            }
+
+            if (isSeriesFinale && seriesTotals) {
+              const seriesSorted = Object.entries(seriesTotals).sort((a, b) => a[1] - b[1]);
+              if (seriesSorted.length > 0) {
+                const [champName, totalErr] = seriesSorted[0];
+                const champ = ensurePlayer(champName);
+                if (champ) {
+                  champ.totalPoints += 2;
+                  champ.byGame.blind.points += 2;
+                }
+                pushHistory("blind", `${champName} won Best-of-3 Blind Timer (${totalErr.toFixed(2)}s total off, +2 bonus)`);
+              }
+            } else if (roundWinner) {
+              pushHistory(
+                "blind",
+                `${roundWinner.name} nailed ${targetSeconds.toFixed(2)}s target (${roundWinner.time.toFixed(2)}s, +3 pts)`
+              );
+            }
+            save();
+          }
+
+          function recordPanicTurn(playerName, survived, isMatchWin) {
+            const st = ensurePlayer(playerName);
+            if (!st) return;
+            data.gameRounds.panic += 1;
+            st.roundsPlayed += 1;
+            if (survived) {
+              st.byGame.panic.survived += 1;
+              st.byGame.panic.points += 1;
+              st.totalPoints += 1;
+              if (isMatchWin) {
+                st.byGame.panic.wins += 1;
+                st.byGame.panic.points += 2;
+                st.totalPoints += 2;
+                st.gamesWon += 1;
+                pushHistory("panic", `${playerName} won 5-Second Panic (+2 bonus pts!)`);
+              }
+            } else {
+              st.byGame.panic.fails += 1;
+            }
+            save();
+          }
+
+          function recordShoutPoint(playerName, delta, isMatchWin) {
+            const st = ensurePlayer(playerName);
+            if (!st) return;
+            if (delta > 0) {
+              data.gameRounds.shout += 1;
+              st.roundsPlayed += 1;
+              st.byGame.shout.shouted += 1;
+              st.byGame.shout.points += 1;
+              st.totalPoints += 1;
+              if (isMatchWin) {
+                st.byGame.shout.wins += 1;
+                st.byGame.shout.points += 2;
+                st.totalPoints += 2;
+                st.gamesWon += 1;
+                pushHistory("shout", `${playerName} won First to Shout (+2 bonus pts!)`);
+              }
+            } else if (delta < 0) {
+              data.gameRounds.shout = Math.max(0, data.gameRounds.shout - 1);
+              st.roundsPlayed = Math.max(0, st.roundsPlayed - 1);
+              st.byGame.shout.shouted = Math.max(0, st.byGame.shout.shouted - 1);
+              st.byGame.shout.points = Math.max(0, st.byGame.shout.points - 1);
+              st.totalPoints = Math.max(0, st.totalPoints - 1);
+            }
+            save();
+          }
+
+          function recordHotseatTurn(playerName, survived, duration, elapsed) {
+            const st = ensurePlayer(playerName);
+            if (!st) return;
+            data.gameRounds.hotseat += 1;
+            st.roundsPlayed += 1;
+            if (survived) {
+              st.byGame.hotseat.survived += 1;
+              st.byGame.hotseat.points += 2;
+              st.totalPoints += 2;
+              st.gamesWon += 1;
+              pushHistory("hotseat", `${playerName} survived ${duration}s in the Hot Seat (+2 pts)`);
+            } else {
+              st.byGame.hotseat.caught += 1;
+              pushHistory("hotseat", `${playerName} got buzzed in Hot Seat after ${elapsed.toFixed(1)}s`);
+            }
+            save();
+          }
+
+          function getRanked(filter = "overall") {
+            const roster = getCleanPlayers();
+            const names = new Set(roster);
+            Object.keys(data.players).forEach((n) => names.add(n));
+
+            const rows = Array.from(names).map((name) => {
+              const st = data.players[name] || createEmptyPlayerStat();
+              const rosterIdx = roster.indexOf(name);
+              let score = st.totalPoints;
+              let detail = "";
+              let unit = "pts";
+
+              if (filter === "overall") {
+                score = st.totalPoints;
+                detail = `${st.gamesWon} ${st.gamesWon === 1 ? "win" : "wins"} · ${st.roundsPlayed} played`;
+              } else if (filter === "imposter") {
+                const g = st.byGame.imposter;
+                score = g.points;
+                detail = `${g.wins} ${g.wins === 1 ? "win" : "wins"} · ${g.played} rounds`;
+              } else if (filter === "bomb") {
+                const g = st.byGame.bomb;
+                score = g.points;
+                detail = `${g.survived} survived · ${g.blasts} ${g.blasts === 1 ? "blast" : "blasts"}`;
+              } else if (filter === "blind") {
+                const g = st.byGame.blind;
+                score = g.points;
+                const bestStr = g.bestDelta !== null ? `Best ±${g.bestDelta.toFixed(2)}s` : "No times yet";
+                detail = `${g.wins} ${g.wins === 1 ? "win" : "wins"} · ${bestStr}`;
+              } else if (filter === "panic") {
+                const g = st.byGame.panic;
+                score = g.points;
+                detail = `${g.survived} survived · ${g.fails} failed${g.wins > 0 ? ` · ${g.wins} 🏆` : ""}`;
+              } else if (filter === "shout") {
+                const g = st.byGame.shout;
+                score = g.points;
+                detail = `${g.shouted} shouted · ${g.wins} ${g.wins === 1 ? "match win" : "match wins"}`;
+              } else if (filter === "hotseat") {
+                const g = st.byGame.hotseat;
+                score = g.points;
+                detail = `${g.survived} survived · ${g.caught} caught`;
+              }
+
+              return { name, rosterIdx, score, detail, unit, stat: st };
+            });
+
+            rows.sort((a, b) => {
+              if (b.score !== a.score) return b.score - a.score;
+              if (b.stat.gamesWon !== a.stat.gamesWon) return b.stat.gamesWon - a.stat.gamesWon;
+              if (b.stat.roundsPlayed !== a.stat.roundsPlayed) return b.stat.roundsPlayed - a.stat.roundsPlayed;
+              const ai = a.rosterIdx === -1 ? 999 : a.rosterIdx;
+              const bi = b.rosterIdx === -1 ? 999 : b.rosterIdx;
+              return ai - bi;
+            });
+
+            return rows;
+          }
+
+          function getTotalRounds(filter = "overall") {
+            if (filter === "overall") {
+              return Object.values(data.gameRounds).reduce((s, n) => s + n, 0);
+            }
+            return data.gameRounds[filter] || 0;
+          }
+
+          function getHistory(filter = "overall") {
+            if (filter === "overall") return data.history.slice(0, 15);
+            return data.history.filter((item) => item.game === filter).slice(0, 12);
+          }
+
+          function resetAll() {
+            data = createEmptyLeaderboard();
+            save();
+          }
+
+          return {
+            recordImposterRound,
+            syncBombRound,
+            recordBlindRound,
+            recordPanicTurn,
+            recordShoutPoint,
+            recordHotseatTurn,
+            getRanked,
+            getTotalRounds,
+            getHistory,
+            resetAll
+          };
+        })();
 
         function resetAllDecksForPack() {
           state.imposter.usedWords = new Set();
@@ -3914,6 +4845,7 @@
           shell: document.getElementById("app-shell"),
           main: document.getElementById("main-content"),
           btnHub: document.getElementById("btn-hub"),
+          btnLeaderboard: document.getElementById("btn-leaderboard"),
           btnRules: document.getElementById("btn-rules"),
           title: document.getElementById("top-bar-title"),
           btnMute: document.getElementById("btn-mute"),
@@ -4050,9 +4982,10 @@
         }
 
         function openRulesSheet() {
-          const keys = state.view === "hub" ? ["imposter", "bomb", "blind", "panic", "shout", "hotseat"] : [state.view];
+          const showAll = state.view === "hub" || state.view === "leaderboard";
+          const keys = showAll ? ["imposter", "bomb", "blind", "panic", "shout", "hotseat"] : [state.view];
           els.sheetTitle.textContent =
-            state.view === "hub" ? "How to Play" : `${RULES_CONTENT[state.view].title} Rules`;
+            showAll ? "How to Play" : `${RULES_CONTENT[state.view].title} Rules`;
           els.sheetBody.innerHTML = keys
             .map((key) => {
               const r = RULES_CONTENT[key];
@@ -4143,12 +5076,18 @@
           }
         });
 
+        els.btnLeaderboard.addEventListener("click", () => {
+          Sound.click();
+          navigateTo("leaderboard");
+        });
+
         /* =====================================================================
            9. MASTER RENDER DISPATCH
            ===================================================================== */
         function render() {
           const titles = {
             hub: "One-Phone Party Pack",
+            leaderboard: "Party Leaderboard",
             imposter: "Secret Word Imposter",
             bomb: "Ticking Bomb",
             blind: "Blind Timer",
@@ -4160,8 +5099,10 @@
           document.body.dataset.theme = state.view;
           els.title.textContent = titles[state.view] || "One-Phone Party Pack";
           els.btnHub.classList.toggle("hidden", state.view === "hub");
+          els.btnLeaderboard.classList.toggle("hidden", state.view !== "hub");
 
           if (state.view === "hub") renderHub();
+          else if (state.view === "leaderboard") renderLeaderboard();
           else if (state.view === "imposter") renderImposter();
           else if (state.view === "bomb") renderBomb();
           else if (state.view === "blind") renderBlind();
@@ -4188,12 +5129,47 @@
           const shoutTotal = getShoutPool().length;
           const hotseatTotal = getHotseatPool().length;
           const isFamily = state.packMode === "family";
+          const overallRanked = Leaderboard.getRanked("overall");
+          const totalPartyRounds = Leaderboard.getTotalRounds("overall");
+          const topLeader = overallRanked.length > 0 && overallRanked[0].score > 0 ? overallRanked[0] : null;
 
           els.main.innerHTML = `
             <section class="hub-header">
-              <h1 class="hub-title">Pass the phone. Start the chaos.</h1>
-              <p class="hub-subtitle">Six offline party games built for one screen. Ready for UK families, 10-year-olds, and party nights alike.</p>
+              <h1 class="hub-title">Pass the phone. <span class="hub-title-highlight">Unleash the chaos.</span></h1>
+              <svg class="hub-squiggles" viewBox="0 0 112 12" fill="none" aria-hidden="true">
+                <path d="M2 8 Q 11 1, 20 8 T 38 8 T 56 8 T 74 8 T 92 8 T 110 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+              <p class="hub-subtitle">Six quirky offline party games on one phone. Every round feeds the live Party Leaderboard!</p>
             </section>
+
+            <button type="button" id="hub-open-leaderboard" class="lb-spotlight">
+              <div class="lb-spot-left">
+                <div class="lb-spot-trophy" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                    <path d="M4 22h16"/>
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                    <path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                  </svg>
+                </div>
+                <div class="lb-spot-copy">
+                  <div class="lb-spot-kicker">Party Leaderboard &middot; All 6 Games Tracked</div>
+                  <div class="lb-spot-title">${
+                    topLeader
+                      ? `#1 ${esc(topLeader.name)} (${topLeader.score} pts)`
+                      : "Crown Your Room Champion"
+                  }</div>
+                  <div class="lb-spot-meta">${
+                    totalPartyRounds > 0
+                      ? `${totalPartyRounds} ${totalPartyRounds === 1 ? "round" : "rounds"} logged across all games`
+                      : "Play any game below to start climbing the podium"
+                  }</div>
+                </div>
+              </div>
+              <span class="lb-spot-cta">View &rarr;</span>
+            </button>
 
             <section class="pack-bar" aria-label="Question Pack Mode">
               <div class="pack-bar-copy">
@@ -4332,6 +5308,11 @@
               ${state.rosterOpen ? renderRosterEditorHTML() : ""}
             </section>
           `;
+
+          document.getElementById("hub-open-leaderboard").addEventListener("click", () => {
+            Sound.click();
+            navigateTo("leaderboard");
+          });
 
           els.main.querySelectorAll("[data-pack-mode]").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -4567,6 +5548,7 @@
           state.imposter.timerSeconds = 180;
           state.imposter.timerRunning = false;
           state.imposter.revealArmUntil = 0;
+          state.imposter.verdictLogged = false;
           state.imposter.phase = "deal";
           renderImposter();
         }
@@ -5010,6 +5992,22 @@
                 </div>
               </div>
 
+              <div class="verdict-box">
+                <div class="verdict-title">Log Result to Party Leaderboard</div>
+                ${
+                  g.verdictLogged
+                    ? `<div class="verdict-logged">Logged to Party Leaderboard!</div>`
+                    : `<div class="judge-row">
+                        <button type="button" id="imp-win-civs" class="btn btn-emerald btn-sm">
+                          Civilians Won (+2)
+                        </button>
+                        <button type="button" id="imp-win-imps" class="btn btn-danger btn-sm">
+                          Imposter Won (+3)
+                        </button>
+                      </div>`
+                }
+              </div>
+
               <div class="bottom-cta-wrap">
                 <button type="button" id="imp-play-again" class="btn btn-emerald btn-xl btn-full">
                   Play Again
@@ -5020,6 +6018,30 @@
               </div>
             </div>
           `;
+
+          const civWinBtn = document.getElementById("imp-win-civs");
+          if (civWinBtn) {
+            civWinBtn.addEventListener("click", () => {
+              if (g.verdictLogged) return;
+              g.verdictLogged = true;
+              Sound.pointChime();
+              vibrate(25);
+              Leaderboard.recordImposterRound(players, impNames, "civilians", g.secretWord);
+              renderImposterReveal();
+            });
+          }
+
+          const impWinBtn = document.getElementById("imp-win-imps");
+          if (impWinBtn) {
+            impWinBtn.addEventListener("click", () => {
+              if (g.verdictLogged) return;
+              g.verdictLogged = true;
+              Sound.pointChime();
+              vibrate(25);
+              Leaderboard.recordImposterRound(players, impNames, "imposter", g.secretWord);
+              renderImposterReveal();
+            });
+          }
 
           document.getElementById("imp-play-again").addEventListener("click", () => {
             Sound.click();
@@ -5450,16 +6472,21 @@
               Sound.softTap();
               vibrate(15);
               const name = btn.getAttribute("data-strike-player");
+              const prevLoser = b.roundLoser;
+              let nextLoser = null;
               if (b.roundLoser === name) {
                 b.strikes[name] = Math.max(0, (b.strikes[name] || 1) - 1);
                 b.roundLoser = null;
+                nextLoser = null;
               } else {
                 if (b.roundLoser) {
                   b.strikes[b.roundLoser] = Math.max(0, (b.strikes[b.roundLoser] || 1) - 1);
                 }
                 b.strikes[name] = (b.strikes[name] || 0) + 1;
                 b.roundLoser = name;
+                nextLoser = name;
               }
+              Leaderboard.syncBombRound(players, nextLoser, prevLoser, b.currentPrompt);
               renderBombBoom();
             });
           });
@@ -5940,12 +6967,13 @@
           `;
 
           document.getElementById("blind-reveal-btn").addEventListener("click", () => {
-            // Record this round into series totals once right before entering leaderboard
+            // Record this round into series totals & global Party Leaderboard
             g.results.forEach((entry) => {
               g.seriesTotals[entry.name] = Math.round(((g.seriesTotals[entry.name] || 0) + entry.absDelta) * 100) / 100;
               if (!g.seriesHistory[entry.name]) g.seriesHistory[entry.name] = [];
               g.seriesHistory[entry.name].push(entry.delta);
             });
+            Leaderboard.recordBlindRound(g.results, g.targetSeconds, isFinalSeriesRound, g.seriesTotals);
 
             if (isFinalSeriesRound) {
               Sound.seriesFanfare();
@@ -6468,13 +7496,15 @@
 
           document.getElementById("panic-survived-btn").addEventListener("click", () => {
             p.scores[currentName] = (p.scores[currentName] || 0) + 1;
-            if (p.targetScore > 0 && p.scores[currentName] >= p.targetScore) {
+            const isMatchWin = p.targetScore > 0 && p.scores[currentName] >= p.targetScore;
+            Leaderboard.recordPanicTurn(currentName, true, isMatchWin);
+            if (isMatchWin) {
               p.winnerName = currentName;
               p.phase = "winner";
               Sound.seriesFanfare();
               flashGreenScreen();
               vibrate([45, 45, 80]);
-              spawnParticles(["#A855F7", "#FACC15", "#10B981", "#FFFFFF"], 38);
+              spawnParticles(["#C06BFF", "#FFE135", "#22E59F", "#FFFFFF"], 38);
               renderPanicWinner();
               return;
             }
@@ -6486,6 +7516,7 @@
           });
 
           document.getElementById("panic-failed-btn").addEventListener("click", () => {
+            Leaderboard.recordPanicTurn(currentName, false, false);
             Sound.softTap();
             vibrate(15);
             p.turnIndex = (safeIdx + 1) % players.length;
@@ -6777,14 +7808,16 @@
               if (!winner) return;
               s.scores[winner] = (s.scores[winner] || 0) + 1;
               s.lastAwarded = winner;
+              const isMatchWin = s.targetScore > 0 && s.scores[winner] >= s.targetScore;
+              Leaderboard.recordShoutPoint(winner, 1, isMatchWin);
 
-              if (s.targetScore > 0 && s.scores[winner] >= s.targetScore) {
+              if (isMatchWin) {
                 s.winnerName = winner;
                 s.phase = "winner";
                 Sound.seriesFanfare();
                 flashGreenScreen();
                 vibrate([45, 45, 80]);
-                spawnParticles(["#A3E635", "#FACC15", "#38BDF8", "#FFFFFF"], 38);
+                spawnParticles(["#B8FF29", "#FFE135", "#34D1FF", "#FFFFFF"], 38);
                 renderShoutWinner();
                 return;
               }
@@ -6805,6 +7838,7 @@
               Sound.softTap();
               if (s.lastAwarded && (s.scores[s.lastAwarded] || 0) > 0) {
                 s.scores[s.lastAwarded] -= 1;
+                Leaderboard.recordShoutPoint(s.lastAwarded, -1, false);
               }
               s.lastAwarded = null;
               renderShoutPlaying();
@@ -7113,6 +8147,7 @@
             h.fails[currentName] = (h.fails[currentName] || 0) + 1;
             h.survived = false;
             h.phase = "outcome";
+            Leaderboard.recordHotseatTurn(currentName, false, h.duration, h.elapsedOnCaught);
             Sound.failBuzzer();
             flashRedScreen();
             vibrate([200, 60, 260]);
@@ -7143,10 +8178,11 @@
               h.scores[currentName] = (h.scores[currentName] || 0) + 1;
               h.survived = true;
               h.phase = "outcome";
+              Leaderboard.recordHotseatTurn(currentName, true, h.duration, h.duration);
               Sound.surviveFanfare();
               flashGreenScreen();
               vibrate([40, 45, 75]);
-              spawnParticles(["#10B981", "#FACC15", "#EC4899", "#FFFFFF"], 32);
+              spawnParticles(["#22E59F", "#FFE135", "#FF4FD8", "#FFFFFF"], 32);
               renderHotseatOutcome();
               return;
             }
@@ -7225,7 +8261,211 @@
         }
 
         /* =====================================================================
-           18. INITIALIZE APP
+           18. FULL PARTY LEADERBOARD VIEW (Tracks Overall + Every Game)
+           ===================================================================== */
+        const CROWN_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v2H3v-2zm0-2l2-9 4.5 4.5L12 5l2.5 6.5L19 7l2 9H3z"/></svg>`;
+
+        function renderLeaderboard() {
+          const filter = state.lbFilter || "overall";
+          const ranked = Leaderboard.getRanked(filter);
+          const totalRounds = Leaderboard.getTotalRounds(filter);
+          const history = Leaderboard.getHistory(filter);
+          const hasAnyScores = ranked.some((r) => r.score > 0 || r.stat.roundsPlayed > 0);
+
+          const tabs = [
+            { id: "overall", label: "Overall" },
+            { id: "imposter", label: "Imposter" },
+            { id: "bomb", label: "Ticking Bomb" },
+            { id: "blind", label: "Blind Timer" },
+            { id: "panic", label: "5s Panic" },
+            { id: "shout", label: "First to Shout" },
+            { id: "hotseat", label: "Hot Seat" }
+          ];
+
+          const scoringHints = {
+            overall: "Combined points across all 6 games",
+            imposter: "+3 pts Imposter win · +2 pts Civilian win",
+            bomb: "+1 pt for surviving each detonation",
+            blind: "+3 pts 1st · +1 pt 2nd (4+ players) · +2 Bo3 champ",
+            panic: "+1 pt per survival · +2 match champ bonus",
+            shout: "+1 pt per shout · +2 match champ bonus",
+            hotseat: "+2 pts for beating the interrogation clock"
+          };
+
+          const top3 = ranked.slice(0, 3);
+          const podiumOrder =
+            top3.length >= 3
+              ? [
+                  { entry: top3[1], rank: 2 },
+                  { entry: top3[0], rank: 1 },
+                  { entry: top3[2], rank: 3 }
+                ]
+              : top3.length === 2
+              ? [
+                  { entry: top3[1], rank: 2 },
+                  { entry: top3[0], rank: 1 }
+                ]
+              : top3.length === 1
+              ? [{ entry: top3[0], rank: 1 }]
+              : [];
+
+          els.main.innerHTML = `
+            <div class="stage-narrow">
+              <div class="lb-page-header">
+                <div class="screen-kicker" style="color:var(--gold);">Hall of Chaos &middot; Saved on This Phone</div>
+                <h1 class="screen-title">Party Leaderboard</h1>
+              </div>
+
+              <div class="lb-tabs-scroll" role="tablist" aria-label="Filter leaderboard by game">
+                ${tabs
+                  .map(
+                    (t) => `
+                  <button type="button" role="tab" aria-selected="${filter === t.id}" class="lb-tab ${filter === t.id ? "active" : ""}" data-lb-tab="${t.id}">
+                    ${t.label}
+                  </button>`
+                  )
+                  .join("")}
+              </div>
+
+              <div class="lb-game-summary-strip">
+                <span><strong>${totalRounds}</strong> ${totalRounds === 1 ? "round" : "rounds"} tracked</span>
+                <span>${scoringHints[filter]}</span>
+              </div>
+
+              ${
+                !hasAnyScores && totalRounds === 0
+                  ? `
+                <div class="lb-empty-box">
+                  <div class="winner-trophy-hero">${TROPHY_SVG_LG}</div>
+                  <div class="pass-player-name" style="font-size:1.45rem;">No Scores Yet!</div>
+                  <p class="pass-subtext">Jump into any of the 6 games — points, wins, personal best times, and blasts automatically appear here.</p>
+                  <button type="button" id="lb-go-play" class="btn btn-gold btn-sm" style="margin-top:6px;">
+                    Pick a Game
+                  </button>
+                </div>`
+                  : `
+                ${
+                  podiumOrder.length > 0
+                    ? `
+                  <div class="lb-podium" style="${podiumOrder.length < 3 ? "grid-template-columns:repeat(" + podiumOrder.length + ", 1fr);" : ""}">
+                    ${podiumOrder
+                      .map(({ entry, rank }) => {
+                        return `
+                          <div class="podium-slot rank-${rank}">
+                            ${rank === 1 ? `<div class="podium-crown">${CROWN_SVG}</div>` : ""}
+                            <div class="podium-rank-num">#${rank}</div>
+                            ${avatarHTML(entry.name, entry.rosterIdx, rank === 1 ? "avatar-lg" : "")}
+                            <div class="podium-name">${esc(entry.name)}</div>
+                            <div class="podium-score">${entry.score} ${entry.unit}</div>
+                            <div class="podium-sub">${esc(entry.detail)}</div>
+                          </div>
+                        `;
+                      })
+                      .join("")}
+                  </div>`
+                    : ""
+                }
+
+                <div class="lb-full-list">
+                  ${ranked
+                    .map((entry, idx) => {
+                      return `
+                        <div class="lb-full-row ${idx === 0 && entry.score > 0 ? "is-top" : ""}">
+                          <div class="lb-left">
+                            <div class="lb-rank">#${idx + 1}</div>
+                            ${avatarHTML(entry.name, entry.rosterIdx)}
+                            <div class="lb-name-wrap">
+                              <span class="lb-name">${esc(entry.name)}</span>
+                              <span class="lb-stat-line">${esc(entry.detail)}</span>
+                            </div>
+                          </div>
+                          <div class="lb-right">
+                            <div class="lb-time">${entry.score}</div>
+                            <div class="lb-delta">${entry.score === 1 ? "pt" : "pts"}</div>
+                          </div>
+                        </div>
+                      `;
+                    })
+                    .join("")}
+                </div>`
+              }
+
+              ${
+                history.length > 0
+                  ? `
+                <div class="lb-feed-section">
+                  <div class="lb-feed-title">Recent Party Feed</div>
+                  <div class="lb-feed-list">
+                    ${history
+                      .map((item) => {
+                        const meta = GAME_META[item.game] || { label: item.game, color: "var(--gold)" };
+                        return `
+                          <div class="lb-feed-item">
+                            <div class="lb-feed-meta" style="color:${meta.color};">${meta.label}</div>
+                            <div class="lb-feed-body">${esc(item.text)}</div>
+                          </div>
+                        `;
+                      })
+                      .join("")}
+                  </div>
+                </div>`
+                  : ""
+              }
+
+              <div class="bottom-cta-wrap">
+                <button type="button" id="lb-back-hub" class="btn btn-gold btn-xl btn-full">
+                  Back to Games
+                </button>
+                ${
+                  totalRounds > 0 || hasAnyScores
+                    ? `<button type="button" id="lb-reset-btn" class="btn btn-ghost btn-full">Reset All Leaderboard Scores</button>`
+                    : ""
+                }
+              </div>
+            </div>
+          `;
+
+          els.main.querySelectorAll("[data-lb-tab]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              Sound.softTap();
+              vibrate(10);
+              state.lbFilter = btn.getAttribute("data-lb-tab");
+              renderLeaderboard();
+            });
+          });
+
+          const goPlayBtn = document.getElementById("lb-go-play");
+          if (goPlayBtn) {
+            goPlayBtn.addEventListener("click", () => {
+              Sound.click();
+              navigateTo("hub");
+            });
+          }
+
+          document.getElementById("lb-back-hub").addEventListener("click", () => {
+            Sound.click();
+            navigateTo("hub");
+          });
+
+          const resetBtn = document.getElementById("lb-reset-btn");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+              Sound.softTap();
+              openConfirmModal(
+                "Reset Party Leaderboard?",
+                "This clears all player scores, wins, personal bests, and match history across all 6 games.",
+                () => {
+                  Leaderboard.resetAll();
+                  state.bomb.strikes = {};
+                  renderLeaderboard();
+                }
+              );
+            });
+          }
+        }
+
+        /* =====================================================================
+           19. INITIALIZE APP
            ===================================================================== */
         renderMuteButton();
         syncHapticsUI();
