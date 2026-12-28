@@ -1,0 +1,8 @@
+{
+  "name": "One-Phone Party Pack",
+  "description": "Offline-capable pass-and-play party game collection for up to 12 players sharing a single phone: Secret Word Imposter, Ticking Bomb, and Blind Timer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
